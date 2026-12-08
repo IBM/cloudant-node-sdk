@@ -1,5 +1,5 @@
 /**
- * © Copyright IBM Corporation 2025. All Rights Reserved.
+ * © Copyright IBM Corporation 2025, 2026. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,6 +22,7 @@ export abstract class BasePageIterator<
     | CloudantV1.PostPartitionAllDocsParams
     | CloudantV1.PostDesignDocsParams
     | CloudantV1.PostFindParams
+    | CloudantV1.PostIndexInfoParams
     | CloudantV1.PostPartitionFindParams
     | CloudantV1.PostSearchParams
     | CloudantV1.PostPartitionSearchParams
@@ -30,11 +31,13 @@ export abstract class BasePageIterator<
   R extends
     | CloudantV1.AllDocsResult
     | CloudantV1.FindResult
+    | CloudantV1.IndexInfoResult
     | CloudantV1.SearchResult
     | CloudantV1.ViewResult,
   I extends
     | CloudantV1.DocsResultRow
     | CloudantV1.Document
+    | CloudantV1.IndexInfoResult
     | CloudantV1.SearchResultRow
     | CloudantV1.ViewResultRow,
 > implements PageIterator<I> {
@@ -73,12 +76,16 @@ export abstract class BasePageIterator<
     );
     const { result }: { result: R } = response;
     const items: Array<I> = this.getItems(result);
-    if (items.length < this.pageSize) {
-      this._hasNext = false;
-    } else {
+    this._hasNext = this.getHasNextFrom(result, items);
+    if (this._hasNext) {
       this.setNextPageParams(result);
     }
     return items;
+  }
+
+  // Default implementation for paginations that complete when there are fewer items than a full page
+  protected getHasNextFrom(result: R, items: Array<I>): boolean {
+    return items.length >= this.pageSize;
   }
 
   protected abstract getItems(result: R): Array<I>;
