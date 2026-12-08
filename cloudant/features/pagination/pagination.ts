@@ -1,5 +1,5 @@
 /**
- * © Copyright IBM Corporation 2025. All Rights Reserved.
+ * © Copyright IBM Corporation 2025, 2026. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,9 +19,11 @@ import {
   default as CloudantV1,
   DocsResultRow,
   Document,
+  IndexInfoResult,
   PostAllDocsParams,
   PostDesignDocsParams,
   PostFindParams,
+  PostIndexInfoParams,
   PostPartitionAllDocsParams,
   PostPartitionFindParams,
   PostPartitionSearchParams,
@@ -39,6 +41,7 @@ import { Stream } from '../stream';
 import { PageIterator } from './pageIterator';
 import { DesignDocsPageIterator } from './designDocsPageIterator';
 import { FindPageIterator } from './findPageIterator';
+import { IndexInfoPageIterator } from './indexInfoPageIterator';
 import { AllDocsPartitionPageIterator } from './allDocsPartitionPageIterator';
 import { FindPartitionPageIterator } from './findPartitionPageIterator';
 import { SearchPartitionPageIterator } from './searchPartitionPageIterator';
@@ -207,6 +210,24 @@ export class Pagination<I> {
   ): Pagination<Document>;
 
   /**
+   * Get a {@link Pagination} for the `postIndexInfo` operation.
+   * The returned pages always contain a single {@link IndexInfoResult} row. That
+   * {@link IndexInfoResult} contains grouped lists for each index type.
+   * The limit parameter of the params governs the number of design documents
+   * used to assemble each {@link IndexInfoResult}.
+   *
+   * @param client- {@link CloudantV1} client instance to use to make requests
+   * @param type - {@link PagerType.POST_INDEX_INFO} the operation type to paginate
+   * @param params - {@link PostIndexInfoParams} for the query
+   * @return a {@link IndexInfoResult} pager for the result of an index info query
+   */
+  static newPagination(
+    client: CloudantV1,
+    pagerType: PagerType.POST_INDEX_INFO,
+    params: PostIndexInfoParams
+  ): Pagination<IndexInfoResult>;
+
+  /**
    * Get a {@link Pagination} for the `postPartitionFind` operation.
    * The page size is configured with the limit parameter of the params.
    *
@@ -289,6 +310,7 @@ export class Pagination<I> {
       | PostDesignDocsParams
       | PostPartitionAllDocsParams
       | PostFindParams
+      | PostIndexInfoParams
       | PostPartitionFindParams
       | PostSearchParams
       | PostPartitionSearchParams
@@ -297,6 +319,7 @@ export class Pagination<I> {
   ):
     | Pagination<DocsResultRow>
     | Pagination<Document>
+    | Pagination<IndexInfoResult>
     | Pagination<SearchResultRow>
     | Pagination<ViewResultRow> {
     switch (type) {
@@ -311,6 +334,10 @@ export class Pagination<I> {
       case PagerType.POST_FIND:
         return new Pagination<Document>(
           new FindPageIterator(client, params as PostFindParams)
+        );
+      case PagerType.POST_INDEX_INFO:
+        return new Pagination<IndexInfoResult>(
+          new IndexInfoPageIterator(client, params as PostIndexInfoParams)
         );
       case PagerType.POST_PARTITION_ALL_DOCS:
         return new Pagination<DocsResultRow>(
@@ -361,6 +388,7 @@ export enum PagerType {
   POST_ALL_DOCS,
   POST_DESIGN_DOCS,
   POST_FIND,
+  POST_INDEX_INFO,
   POST_PARTITION_ALL_DOCS,
   POST_PARTITION_FIND,
   POST_PARTITION_SEARCH,

@@ -56,7 +56,10 @@ function getPageSets() {
 
 function getPagerTypes() {
   // TS enums are mapped name:ordinal and ordinal:name so filter to just the ordinals
-  return Object.keys(PagerType).filter((key) => Number.isNaN(Number(key)));
+  // POST_INDEX_INFO pages are a single result, not a list of rows, so it has dedicated tests
+  return Object.keys(PagerType).filter(
+    (key) => Number.isNaN(Number(key)) && key !== 'POST_INDEX_INFO'
+  );
 }
 
 function getPagesAndErrors() {
