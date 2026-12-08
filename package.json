@@ -60,7 +60,7 @@
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
     "nock": "15.0.7",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "sinon": "22.1.0",
     "ts-jest": "29.4.15",
     "typedoc": "0.28.20",
