@@ -210,6 +210,8 @@ export class Pagination<I> {
   ): Pagination<Document>;
 
   /**
+   * Beta: This feature is currently in beta and its interface and behavior are subject to change.
+   *
    * Get a {@link Pagination} for the `postIndexInfo` operation.
    * The returned pages always contain a single {@link IndexInfoResult} row. That
    * {@link IndexInfoResult} contains grouped lists for each index type.
