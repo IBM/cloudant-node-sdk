@@ -4559,34 +4559,24 @@ describe('CloudantV1', () => {
       function __postIndexInfoTest() {
         // Construct the params object for operation postIndexInfo
         const db = 'testString';
-        const attEncodingInfo = false;
-        const attachments = false;
-        const conflicts = false;
         const descending = false;
-        const includeDocs = false;
-        const inclusiveEnd = true;
-        const limit = 0;
-        const skip = 0;
-        const updateSeq = false;
         const endKey = 'testString';
+        const inclusiveEnd = true;
         const key = 'testString';
         const keys = ['_design/cookbook'];
+        const limit = 0;
+        const skip = 0;
         const startKey = 'testString';
         const type = ['search'];
         const postIndexInfoParams = {
           db,
-          attEncodingInfo,
-          attachments,
-          conflicts,
           descending,
-          includeDocs,
-          inclusiveEnd,
-          limit,
-          skip,
-          updateSeq,
           endKey,
+          inclusiveEnd,
           key,
           keys,
+          limit,
+          skip,
           startKey,
           type,
         };
@@ -4605,18 +4595,13 @@ describe('CloudantV1', () => {
         const expectedAccept = 'application/json';
         const expectedContentType = 'application/json';
         checkMediaHeaders(createRequestMock, expectedAccept, expectedContentType);
-        expect(mockRequestOptions.body.att_encoding_info).toEqual(attEncodingInfo);
-        expect(mockRequestOptions.body.attachments).toEqual(attachments);
-        expect(mockRequestOptions.body.conflicts).toEqual(conflicts);
         expect(mockRequestOptions.body.descending).toEqual(descending);
-        expect(mockRequestOptions.body.include_docs).toEqual(includeDocs);
-        expect(mockRequestOptions.body.inclusive_end).toEqual(inclusiveEnd);
-        expect(mockRequestOptions.body.limit).toEqual(limit);
-        expect(mockRequestOptions.body.skip).toEqual(skip);
-        expect(mockRequestOptions.body.update_seq).toEqual(updateSeq);
         expect(mockRequestOptions.body.end_key).toEqual(endKey);
+        expect(mockRequestOptions.body.inclusive_end).toEqual(inclusiveEnd);
         expect(mockRequestOptions.body.key).toEqual(key);
         expect(mockRequestOptions.body.keys).toEqual(keys);
+        expect(mockRequestOptions.body.limit).toEqual(limit);
+        expect(mockRequestOptions.body.skip).toEqual(skip);
         expect(mockRequestOptions.body.start_key).toEqual(startKey);
         expect(mockRequestOptions.body.type).toEqual(type);
         expect(mockRequestOptions.path.db).toEqual(db);

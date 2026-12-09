@@ -847,18 +847,13 @@ describe('CloudantV1_integration', () => {
   test('postIndexInfo()', async () => {
     const params = {
       db: 'testString',
-      attEncodingInfo: false,
-      attachments: false,
-      conflicts: false,
       descending: false,
-      includeDocs: false,
-      inclusiveEnd: true,
-      limit: 0,
-      skip: 0,
-      updateSeq: false,
       endKey: 'testString',
+      inclusiveEnd: true,
       key: 'testString',
       keys: ['_design/cookbook'],
+      limit: 0,
+      skip: 0,
       startKey: 'testString',
       type: ['search'],
     };

@@ -161,16 +161,22 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Retrieve provisioned throughput capacity information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the configured throughput blocks.
+   *
    * View the amount of provisioned throughput capacity that is allocated to an IBM Cloudant instance and what is the
    * target provisioned throughput capacity.
    *
    * @param {Object} [params] - The parameters to send to the service.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.CapacityThroughputInformation>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public getCapacityThroughputInformation(
     params?: CloudantV1.GetCapacityThroughputInformationParams
   ): Promise<CloudantV1.Response<CloudantV1.CapacityThroughputInformation>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: getCapacityThroughputInformation');
     const _params = { ...params };
     const _requiredParams = [];
     const _validParams = ['signal', 'headers'];
@@ -211,6 +217,10 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Update the target provisioned throughput capacity.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method
+   * to set the throughput blocks.
+   *
    * Sets the target provisioned throughput capacity for an IBM Cloudant instance. When target capacity is changed, the
    * current capacity asynchronously changes to meet the target capacity.
    *
@@ -219,10 +229,12 @@ class CloudantV1 extends CloudantBaseService {
    * writes/sec, and 5 global queries/sec of provisioned throughput capacity. Not available for some plans.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.CapacityThroughputInformation>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public putCapacityThroughputConfiguration(
     params: CloudantV1.PutCapacityThroughputConfigurationParams
   ): Promise<CloudantV1.Response<CloudantV1.CapacityThroughputInformation>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: putCapacityThroughputConfiguration');
     const _params = { ...params };
     const _requiredParams = ['blocks'];
     const _validParams = ['blocks', 'signal', 'headers'];
@@ -3195,15 +3207,21 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Retrieve activity tracking events information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view event types.
+   *
    * Check event types sent to IBM Cloud Activity Tracker Event Routing for the IBM Cloudant instance.
    *
    * @param {Object} [params] - The parameters to send to the service.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.ActivityTrackerEvents>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public getActivityTrackerEvents(
     params?: CloudantV1.GetActivityTrackerEventsParams
   ): Promise<CloudantV1.Response<CloudantV1.ActivityTrackerEvents>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: getActivityTrackerEvents');
     const _params = { ...params };
     const _requiredParams = [];
     const _validParams = ['signal', 'headers'];
@@ -3244,6 +3262,10 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Modify activity tracking events configuration.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method
+   * to configure event types.
+   *
    * Configure event types sent to IBM Cloud Activity Tracker Event Routing for the IBM Cloudant instance.
    *
    * @param {Object} params - The parameters to send to the service.
@@ -3251,10 +3273,12 @@ class CloudantV1 extends CloudantBaseService {
    * IBM Cloudant instance. "management" is a required element of this array.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.Ok>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public postActivityTrackerEvents(
     params: CloudantV1.PostActivityTrackerEventsParams
   ): Promise<CloudantV1.Response<CloudantV1.Ok>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: postActivityTrackerEvents');
     const _params = { ...params };
     const _requiredParams = ['types'];
     const _validParams = ['types', 'signal', 'headers'];
@@ -3301,15 +3325,21 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Retrieve maximum allowed database count.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the database limit.
+   *
    * Retrieves the maximum number of databases currently allowed in the instance.
    *
    * @param {Object} [params] - The parameters to send to the service.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.CapacityDatabasesInformation>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public getCapacityDatabasesInformation(
     params?: CloudantV1.GetCapacityDatabasesInformationParams
   ): Promise<CloudantV1.Response<CloudantV1.CapacityDatabasesInformation>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: getCapacityDatabasesInformation');
     const _params = { ...params };
     const _requiredParams = [];
     const _validParams = ['signal', 'headers'];
@@ -3350,15 +3380,22 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Retrieve current database count.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For
+   * example, use
+   * [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+   * database count metrics.
+   *
    * Retrieves the current number of databases that exist in the instance.
    *
    * @param {Object} [params] - The parameters to send to the service.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.CurrentDatabasesInformation>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public getCurrentDatabasesInformation(
     params?: CloudantV1.GetCurrentDatabasesInformationParams
   ): Promise<CloudantV1.Response<CloudantV1.CurrentDatabasesInformation>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: getCurrentDatabasesInformation');
     const _params = { ...params };
     const _requiredParams = [];
     const _validParams = ['signal', 'headers'];
@@ -3399,6 +3436,11 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Retrieve the current provisioned throughput capacity consumption.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For
+   * example, use
+   * [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+   * throughput consumption metrics.
+   *
    * View the current consumption of provisioned throughput capacity for an IBM Cloudant instance. The current
    * consumption shows the quantities of reads, writes, and global queries conducted against the instance for a given
    * second.
@@ -3406,10 +3448,12 @@ class CloudantV1 extends CloudantBaseService {
    * @param {Object} [params] - The parameters to send to the service.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.CurrentThroughputInformation>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public getCurrentThroughputInformation(
     params?: CloudantV1.GetCurrentThroughputInformationParams
   ): Promise<CloudantV1.Response<CloudantV1.CurrentThroughputInformation>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: getCurrentThroughputInformation');
     const _params = { ...params };
     const _requiredParams = [];
     const _validParams = ['signal', 'headers'];
@@ -3561,25 +3605,15 @@ class CloudantV1 extends CloudantBaseService {
    *
    * @param {Object} params - The parameters to send to the service.
    * @param {string} params.db - Path parameter to specify the database name.
-   * @param {boolean} [params.attEncodingInfo] - Parameter to specify whether to include the encoding information for
-   * compressed attachments. This only applies when requesting documents in the response.
-   * @param {boolean} [params.attachments] - Parameter to specify whether to include attachment content in included
-   * document content or only the attachment metadata. This only applies when requesting documents in the response.
-   * @param {boolean} [params.conflicts] - Parameter to specify whether to include a list of conflicted revisions in
-   * each returned document. This only applies when requesting documents in the response.
    * @param {boolean} [params.descending] - Parameter to specify whether to return the documents in descending by key
    * order.
-   * @param {boolean} [params.includeDocs] - Parameter to specify whether to include the full content of the documents
-   * in the response.
+   * @param {string} [params.endKey] - Schema for a document ID.
    * @param {boolean} [params.inclusiveEnd] - Parameter to specify whether to include the specified end key in the
    * result.
-   * @param {number} [params.limit] - Parameter to specify the number of returned documents to limit the result to.
-   * @param {number} [params.skip] - Parameter to specify the number of records before starting to return the results.
-   * @param {boolean} [params.updateSeq] - Parameter to specify whether to include in the response an update_seq value
-   * indicating the sequence id of the database the view reflects.
-   * @param {string} [params.endKey] - Schema for a document ID.
    * @param {string} [params.key] - Schema for a document ID.
    * @param {string[]} [params.keys] - Schema for a list of document IDs.
+   * @param {number} [params.limit] - Parameter to specify the number of returned documents to limit the result to.
+   * @param {number} [params.skip] - Parameter to specify the number of records before starting to return the results.
    * @param {string} [params.startKey] - Schema for a document ID.
    * @param {string[]} [params.type] - Index types to filter results by. If omitted, the response includes all index
    * types.
@@ -3591,25 +3625,20 @@ class CloudantV1 extends CloudantBaseService {
   ): Promise<CloudantV1.Response<CloudantV1.IndexInfoResult>> {
     const _params = { ...params };
     const _requiredParams = ['db'];
-    const _validParams = ['db', 'attEncodingInfo', 'attachments', 'conflicts', 'descending', 'includeDocs', 'inclusiveEnd', 'limit', 'skip', 'updateSeq', 'endKey', 'key', 'keys', 'startKey', 'type', 'signal', 'headers'];
+    const _validParams = ['db', 'descending', 'endKey', 'inclusiveEnd', 'key', 'keys', 'limit', 'skip', 'startKey', 'type', 'signal', 'headers'];
     const _validationErrors = validateParams(_params, _requiredParams, _validParams);
     if (_validationErrors) {
       return Promise.reject(_validationErrors);
     }
 
     const body = {
-      'att_encoding_info': _params.attEncodingInfo,
-      'attachments': _params.attachments,
-      'conflicts': _params.conflicts,
       'descending': _params.descending,
-      'include_docs': _params.includeDocs,
-      'inclusive_end': _params.inclusiveEnd,
-      'limit': _params.limit,
-      'skip': _params.skip,
-      'update_seq': _params.updateSeq,
       'end_key': _params.endKey,
+      'inclusive_end': _params.inclusiveEnd,
       'key': _params.key,
       'keys': _params.keys,
+      'limit': _params.limit,
+      'skip': _params.skip,
       'start_key': _params.startKey,
       'type': _params.type,
     };
@@ -7122,6 +7151,8 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Generates API keys for apps or persons to enable database access.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use IAM authentication instead.
+   *
    * Generates API keys to enable database access for a person or application, but without creating a new IBM Cloudant
    * account for that person or application. An API key is a randomly generated username and password. The key is given
    * the wanted access permissions for a database.
@@ -7129,10 +7160,12 @@ class CloudantV1 extends CloudantBaseService {
    * @param {Object} [params] - The parameters to send to the service.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.ApiKeysResult>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public postApiKeys(
     params?: CloudantV1.PostApiKeysParams
   ): Promise<CloudantV1.Response<CloudantV1.ApiKeysResult>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: postApiKeys');
     const _params = { ...params };
     const _requiredParams = [];
     const _validParams = ['signal', 'headers'];
@@ -7173,6 +7206,8 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Modify only Cloudant related database permissions.
    *
+   * This API is available for Gen 1 instances only. For Gen 2 instances, use IAM authentication instead.
+   *
    * Modify only Cloudant related permissions to database. Be careful: by removing an API key from the list, you remove
    * the API key from the list of users that have access to the database.
    *
@@ -7190,10 +7225,12 @@ class CloudantV1 extends CloudantBaseService {
    * @param {SecurityObject} [params.members] - Schema for names and roles to map to a database permission.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.Ok>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public putCloudantSecurityConfiguration(
     params: CloudantV1.PutCloudantSecurityConfigurationParams
   ): Promise<CloudantV1.Response<CloudantV1.Ok>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: putCloudantSecurityConfiguration');
     const _params = { ...params };
     const _requiredParams = ['db', 'cloudant'];
     const _validParams = ['db', 'cloudant', 'admins', 'couchdbAuthOnly', 'members', 'signal', 'headers'];
@@ -7384,16 +7421,22 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Retrieve CORS configuration information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the CORS configuration.
+   *
    * Lists all Cross-origin resource sharing (CORS) configuration. CORS defines a way in which the browser and the
    * server interact to determine whether or not to allow the request.
    *
    * @param {Object} [params] - The parameters to send to the service.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.CorsInformation>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public getCorsInformation(
     params?: CloudantV1.GetCorsInformationParams
   ): Promise<CloudantV1.Response<CloudantV1.CorsInformation>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: getCorsInformation');
     const _params = { ...params };
     const _requiredParams = [];
     const _validParams = ['signal', 'headers'];
@@ -7434,6 +7477,10 @@ class CloudantV1 extends CloudantBaseService {
   /**
    * Modify CORS configuration.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method
+   * to set the CORS configuration.
+   *
    * Sets the CORS configuration. The configuration applies to all databases and all account level endpoints in your
    * account.
    *
@@ -7446,10 +7493,12 @@ class CloudantV1 extends CloudantBaseService {
    * @param {boolean} [params.enableCors] - Boolean value to turn CORS on and off.
    * @param {OutgoingHttpHeaders} [params.headers] - Custom request headers
    * @returns {Promise<CloudantV1.Response<CloudantV1.Ok>>}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
   public putCorsConfiguration(
     params: CloudantV1.PutCorsConfigurationParams
   ): Promise<CloudantV1.Response<CloudantV1.Ok>> {
+    CloudantV1._logger.warn('A deprecated operation has been invoked: putCorsConfiguration');
     const _params = { ...params };
     const _requiredParams = ['origins'];
     const _validParams = ['origins', 'allowCredentials', 'enableCors', 'signal', 'headers'];
@@ -9442,38 +9491,20 @@ namespace CloudantV1 {
   export interface PostIndexInfoParams extends DefaultParams {
     /** Path parameter to specify the database name. */
     db: string;
-    /** Parameter to specify whether to include the encoding information for compressed attachments. This only
-     *  applies when requesting documents in the response.
-     */
-    attEncodingInfo?: boolean;
-    /** Parameter to specify whether to include attachment content in included document content or only the
-     *  attachment metadata. This only applies when requesting documents in the response.
-     */
-    attachments?: boolean;
-    /** Parameter to specify whether to include a list of conflicted revisions in each returned document. This only
-     *  applies when requesting documents in the response.
-     */
-    conflicts?: boolean;
     /** Parameter to specify whether to return the documents in descending by key order. */
     descending?: boolean;
-    /** Parameter to specify whether to include the full content of the documents in the response. */
-    includeDocs?: boolean;
-    /** Parameter to specify whether to include the specified end key in the result. */
-    inclusiveEnd?: boolean;
-    /** Parameter to specify the number of returned documents to limit the result to. */
-    limit?: number;
-    /** Parameter to specify the number of records before starting to return the results. */
-    skip?: number;
-    /** Parameter to specify whether to include in the response an update_seq value indicating the sequence id of
-     *  the database the view reflects.
-     */
-    updateSeq?: boolean;
     /** Schema for a document ID. */
     endKey?: string;
+    /** Parameter to specify whether to include the specified end key in the result. */
+    inclusiveEnd?: boolean;
     /** Schema for a document ID. */
     key?: string;
     /** Schema for a list of document IDs. */
     keys?: string[];
+    /** Parameter to specify the number of returned documents to limit the result to. */
+    limit?: number;
+    /** Parameter to specify the number of records before starting to return the results. */
+    skip?: number;
     /** Schema for a document ID. */
     startKey?: string;
     /** Index types to filter results by. If omitted, the response includes all index types. */
