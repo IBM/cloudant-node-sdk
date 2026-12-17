@@ -347,7 +347,7 @@ void applyCustomizations() {
       withEnv(['NPMRC_EMAIL=' + env.NPMRC_USER]) {
         withNpmEnv(registryArtifactoryDown) {
           // Get the dependencies
-          sh "npm ci --no-audit"
+          sh "npm ci --min-release-age=0 --no-audit"
           // Get the target version with build meta if needed
           newVersion = getNewVersion(isDevRelease)
           // Update to the new version, not tagging for dev releases
@@ -416,7 +416,7 @@ void buildSdk() {
   withCredentials([usernamePassword(usernameVariable: 'NPMRC_USER', passwordVariable: 'NPMRC_TOKEN', credentialsId: 'artifactory')]) {
     withEnv(['NPMRC_EMAIL=' + env.NPMRC_USER]) {
       withNpmEnv(registryArtifactoryDown) {
-        sh 'npm ci --no-audit'
+        sh 'npm ci --min-release-age=0 --no-audit'
       }
     }
   }
