@@ -1,4 +1,4 @@
-# IBM Cloudant Node.js SDK Version 0.12.29 Detailed Documentation
+# IBM Cloudant Node.js SDK Version 0.12.30 Detailed Documentation
 
 ## Table of Contents
 
