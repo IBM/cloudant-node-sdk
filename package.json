@@ -62,7 +62,7 @@
     "nock": "15.0.7",
     "prettier": "3.10.2",
     "sinon": "22.1.0",
-    "ts-jest": "29.4.15",
+    "ts-jest": "29.4.16",
     "typedoc": "0.28.20",
     "typescript": "6.0.3"
   },
